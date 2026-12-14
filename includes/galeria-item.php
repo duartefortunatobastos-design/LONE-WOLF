@@ -10,7 +10,9 @@ function galeria_public_src(string $path): string
 function render_galeria_trigger(array $item, string $classExtra = "galeria-card", bool $eager = false): void
 {
     $orientacao = $item["orientacao"] ?? "portrait";
-    $class = trim("galeria-lightbox-trigger album-shot album-shot--" . $orientacao . " " . $classExtra);
+    $feature = !empty($item["destaque"]) ? "is-feature" : "";
+    $enquadramento = ($item["enquadramento"] ?? "") === "topo" ? "album-shot--topo" : "";
+    $class = trim("galeria-lightbox-trigger album-shot album-shot--" . $orientacao . " " . $feature . " " . $enquadramento . " " . $classExtra);
     $imagem = htmlspecialchars($item["imagem"], ENT_QUOTES, "UTF-8");
     $imagemSrc = htmlspecialchars(galeria_public_src($item["imagem"]), ENT_QUOTES, "UTF-8");
     $titulo = htmlspecialchars($item["titulo"], ENT_QUOTES, "UTF-8");

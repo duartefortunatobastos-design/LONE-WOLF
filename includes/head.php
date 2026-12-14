@@ -25,6 +25,9 @@ $currentScript = basename($_SERVER["SCRIPT_NAME"] ?? "");
 if (!in_array($currentScript, $excludeEnhanced, true)) {
     $bodyClass = trim($bodyClass . " lw-enhanced");
 }
+
+require_once __DIR__ . "/i18n/loader.php";
+$lwPageId = lw_i18n_page_id();
 ?>
 <!DOCTYPE html>
 <html lang="pt-pt">
@@ -133,7 +136,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <link rel="stylesheet" href="<?= htmlspecialchars($cssFile) ?>">
     <?php endforeach; ?>
 </head>
-<body class="<?= htmlspecialchars($bodyClass) ?>" data-user-auth="<?= isset($_SESSION['user_id']) ? 'true' : 'false' ?>">
+<body class="<?= htmlspecialchars($bodyClass) ?>" data-page-id="<?= htmlspecialchars($lwPageId) ?>" data-user-auth="<?= isset($_SESSION['user_id']) ? 'true' : 'false' ?>">
 <?php
 if (strpos(" {$bodyClass} ", " auth-page ") === false) {
     require_once __DIR__ . "/site-header.php";

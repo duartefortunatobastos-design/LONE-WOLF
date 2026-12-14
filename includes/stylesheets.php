@@ -3,7 +3,7 @@ if (defined("LW_STYLES_LOADED")) {
     return;
 }
 define("LW_STYLES_LOADED", true);
-$lwCssV = "20260917b";
+$lwCssV = "20261214e";
 $lwCss = [
     "variables.css",
     "design-system.css",

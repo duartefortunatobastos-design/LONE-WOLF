@@ -1,102 +1,99 @@
 (function () {
-    const footerTranslations = {
-        pt: {
-            footerText: "Ultra trail. Sem atalhos. Sem desculpas.",
-            quickLinks: "Ligações Rápidas",
-            home: "Início",
-            history: "História",
-            competitions: "Competições",
-            partners: "Parceiros",
-            shop: "Loja",
-            athlete: "Atleta",
-            training: "Treinos",
-            gallery: "Galeria",
-            faq: "FAQ",
-            contact: "Contacto",
-            followMe: "Segue-me",
-            copyright: "© 2026 Lone Wolf. Todos os direitos reservados.",
-            developedBy: "Desenvolvido por",
-            privacy: "Política de Privacidade",
-            cookies: "Política de Cookies"
-        },
-        en: {
-            footerText: "Ultra trail. No shortcuts. No excuses.",
-            quickLinks: "Quick Links",
-            home: "Home",
-            history: "History",
-            competitions: "Competitions",
-            partners: "Partners",
-            shop: "Shop",
-            athlete: "Athlete",
-            training: "Training",
-            gallery: "Gallery",
-            faq: "FAQ",
-            contact: "Contact",
-            followMe: "Follow Me",
-            copyright: "© 2026 Lone Wolf. All rights reserved.",
-            developedBy: "Developed by",
-            privacy: "Privacy Policy",
-            cookies: "Cookie Policy"
-        }
-    };
+    const supportedLanguageCodes = () =>
+        (window.SITE_LANGUAGES || []).map((item) => item.code);
 
-    const cookieTranslations = {
-        pt: {
-            title: "Privacidade e cookies",
-            close: "Fechar",
-            accept: "Aceitar",
-            textHtml:
-                'Utilizamos cookies essenciais para melhorar a tua experiência no site. Consulta a <a href="politica-de-privacidade.php">Política de Privacidade</a> e a <a href="politica-de-cookies.php">Política de Cookies</a>.'
-        },
-        en: {
-            title: "Privacy and cookies",
-            close: "Close",
-            accept: "Accept",
-            textHtml:
-                'We use essential cookies to improve your experience on this site. See our <a href="politica-de-privacidade.php">Privacy Policy</a> and <a href="politica-de-cookies.php">Cookie Policy</a>.'
-        }
-    };
+    function normalizeLanguage(lang) {
+        if (!lang) return "pt";
+        const codes = supportedLanguageCodes();
+        if (codes.includes(lang)) return lang;
+        if (lang.startsWith("pt") && codes.includes("pt")) return "pt";
+        if (codes.includes("en")) return "en";
+        return "pt";
+    }
 
     function getSavedLanguage() {
-        return localStorage.getItem("siteLanguage") || localStorage.getItem("lang") || "pt";
+        return normalizeLanguage(
+            localStorage.getItem("siteLanguage") || localStorage.getItem("lang") || "pt"
+        );
+    }
+
+    function getLocalePack(group, lang) {
+        const packs = window.I18N_LOCALES?.[group] || {};
+        if (packs[lang]) return packs[lang];
+        if (lang === "pt-br" && packs.pt) return packs.pt;
+        if (lang.startsWith("pt") && packs.pt) return packs.pt;
+        return packs.en || packs.pt || null;
+    }
+
+    function getHtmlLang(code) {
+        const found = (window.SITE_LANGUAGES || []).find((item) => item.code === code);
+        return found?.html || (code === "pt" ? "pt-PT" : code);
+    }
+
+    function readLocalizedAttribute(element, lang) {
+        const chain = [lang];
+        if (lang === "pt-br") chain.push("pt");
+        if (lang.startsWith("pt") && lang !== "pt" && lang !== "pt-br") chain.push("pt");
+        chain.push("en", "pt");
+
+        const seen = new Set();
+        for (const code of chain) {
+            if (seen.has(code)) continue;
+            seen.add(code);
+            const value = element.getAttribute(`data-${code}`);
+            if (value) return value;
+        }
+        return null;
     }
 
     function applyHeaderTranslations(lang) {
-        document.querySelectorAll("[data-pt][data-en]").forEach((element) => {
-            if (element.dataset[lang]) {
-                element.textContent = element.dataset[lang];
+        document.querySelectorAll(".lw-i18n, [data-pt]").forEach((element) => {
+            const value = readLocalizedAttribute(element, lang);
+            if (value !== null) {
+                element.textContent = value;
             }
         });
     }
 
     function applyFooterTranslations(lang) {
-        if (!footerTranslations[lang]) return;
+        const dictionary = getLocalePack("footer", lang);
+        if (!dictionary) return;
 
         document.querySelectorAll("[data-footer-i18n]").forEach((element) => {
             const key = element.getAttribute("data-footer-i18n");
-            if (footerTranslations[lang][key]) {
-                element.textContent = footerTranslations[lang][key];
+            if (dictionary[key]) {
+                element.textContent = dictionary[key];
             }
         });
     }
 
     function applyCookieTranslations(lang) {
-        if (!cookieTranslations[lang]) return;
+        const dictionary = getLocalePack("cookie", lang);
+        if (!dictionary) return;
 
         document.querySelectorAll("[data-cookie-i18n]").forEach((element) => {
             const key = element.getAttribute("data-cookie-i18n");
-            if (!cookieTranslations[lang][key]) return;
+            if (!dictionary[key]) return;
 
             if (key === "text") {
-                element.innerHTML = cookieTranslations[lang].textHtml;
+                element.innerHTML = dictionary.textHtml;
             } else {
-                element.textContent = cookieTranslations[lang][key];
+                element.textContent = dictionary[key];
             }
         });
     }
 
+    function resolvePageDictionary(lang) {
+        if (!window.pageTranslations) return null;
+        if (window.pageTranslations[lang]) return window.pageTranslations[lang];
+        if (lang === "pt-br" && window.pageTranslations.pt) return window.pageTranslations.pt;
+        if (lang.startsWith("pt") && window.pageTranslations.pt) return window.pageTranslations.pt;
+        if (window.pageTranslations.en) return window.pageTranslations.en;
+        return window.pageTranslations.pt || null;
+    }
+
     function applyPageTranslations(lang) {
-        const dictionary = window.pageTranslations?.[lang];
+        const dictionary = resolvePageDictionary(lang);
         if (!dictionary) return;
 
         document.querySelectorAll("[data-i18n]").forEach((element) => {
@@ -137,32 +134,105 @@
         }
     }
 
-    window.setLanguage = function setLanguage(lang) {
-        if (!lang) return;
+    function updateLanguageSwitcher(lang) {
+        const flagEl = document.getElementById("lw-lang-current-flag");
+        const codeEl = document.getElementById("lw-lang-current-code");
+        const meta = (window.SITE_LANGUAGES || []).find((item) => item.code === lang);
 
-        document.documentElement.lang = lang === "pt" ? "pt-pt" : "en";
-        localStorage.setItem("siteLanguage", lang);
-        localStorage.setItem("lang", lang);
+        document.querySelectorAll(".lw-lang-option").forEach((button) => {
+            const active = button.getAttribute("data-lang") === lang;
+            button.classList.toggle("is-active", active);
+            button.setAttribute("aria-selected", active ? "true" : "false");
+        });
 
+        if (meta && flagEl) flagEl.textContent = meta.flag;
+        if (codeEl) {
+            codeEl.textContent =
+                lang === "pt-br" ? "BR" : lang.split("-")[0].toUpperCase();
+        }
+    }
+
+    function applyFullPageLanguage(lang) {
         applyHeaderTranslations(lang);
         applyFooterTranslations(lang);
         applyCookieTranslations(lang);
         applyPageTranslations(lang);
+        updateLanguageSwitcher(lang);
+    }
 
-        document.querySelectorAll("[data-lang]").forEach((button) => {
-            button.classList.toggle("active", button.getAttribute("data-lang") === lang);
-        });
+    window.setLanguage = function setLanguage(lang) {
+        if (!lang) return;
+
+        lang = normalizeLanguage(lang);
+        document.documentElement.lang = getHtmlLang(lang);
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        localStorage.setItem("siteLanguage", lang);
+        localStorage.setItem("lang", lang);
+
+        if (lang === "pt-br" && window.pageTranslations && !window.pageTranslations["pt-br"]) {
+            window.pageTranslations["pt-br"] = {
+                ...(window.pageTranslations.pt || {}),
+            };
+        }
+
+        applyFullPageLanguage(lang);
+
+        document.dispatchEvent(
+            new CustomEvent("lw:language-changed", { detail: { lang } })
+        );
     };
 
     function initLanguage() {
+        const picker = document.getElementById("lw-lang-picker");
+        const toggle = document.getElementById("lw-lang-toggle");
+        const panel = document.getElementById("lw-lang-menu");
+
         const savedLanguage = getSavedLanguage();
         window.setLanguage(savedLanguage);
 
-        document.querySelectorAll("[data-lang]").forEach((button) => {
-            button.addEventListener("click", (event) => {
-                event.preventDefault();
-                window.setLanguage(button.getAttribute("data-lang"));
+        if (!picker || !toggle || !panel) return;
+
+        const closePanel = () => {
+            picker.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
+            panel.hidden = true;
+        };
+
+        const openPanel = () => {
+            document.querySelectorAll(".lw-nav-dropdown.is-open").forEach((dropdown) => {
+                dropdown.classList.remove("is-open");
+                dropdown.querySelector(".lw-nav-dropdown-toggle")?.setAttribute("aria-expanded", "false");
             });
+            picker.classList.add("is-open");
+            toggle.setAttribute("aria-expanded", "true");
+            panel.hidden = false;
+        };
+
+        toggle.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            if (picker.classList.contains("is-open")) {
+                closePanel();
+            } else {
+                openPanel();
+            }
+        });
+
+        panel.addEventListener("click", (event) => {
+            event.stopPropagation();
+            const option = event.target.closest(".lw-lang-option");
+            if (!option) return;
+            event.preventDefault();
+            window.setLanguage(option.getAttribute("data-lang"));
+            closePanel();
+        });
+
+        document.addEventListener("click", () => {
+            if (picker.classList.contains("is-open")) closePanel();
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") closePanel();
         });
     }
 

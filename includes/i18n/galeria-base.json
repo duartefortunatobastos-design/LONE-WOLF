@@ -1,0 +1,48 @@
+{
+  "galeria": {
+    "pt": {
+      "pageTitle": "Galeria | Lone Wolf",
+      "heroMini": "Rui Bastos",
+      "heroTitle": "Galeria",
+      "heroPhrase": "Momentos de treino, competição e superação. Cada imagem conta uma parte da caminhada.",
+      "sectionTitle": "Provas e treino",
+      "sectionText": "Uma seleção de competição, preparação e identidade.",
+      "albumKicker": "Seleção",
+      "albumCountLabel": "fotografias",
+      "filtro_todos": "Todos",
+      "filtro_competicao": "Competição",
+      "filtro_treino": "Treino",
+      "filtro_equipamento": "Equipamento",
+      "finalTitle": "Disciplina. Foco. Garra.",
+      "finalText": "Mais do que imagens: evolução, esforço e mentalidade competitiva.",
+      "lightboxCta": "Contactar sobre este momento",
+      "scrollGallery": "Explorar",
+      "viewPhoto": "Ver",
+      "cardCta": "Contactar",
+      "cardCta_equipamento": "Ver loja",
+      "galeriaVazia": "Nenhuma imagem nesta categoria."
+    },
+    "en": {
+      "pageTitle": "Gallery | Lone Wolf",
+      "heroMini": "Rui Bastos",
+      "heroTitle": "Gallery",
+      "heroPhrase": "Training, racing and breakthrough moments. Every image tells part of the journey.",
+      "sectionTitle": "Racing and training",
+      "sectionText": "A selection of competition, preparation and identity.",
+      "albumKicker": "Selection",
+      "albumCountLabel": "photographs",
+      "filtro_todos": "All",
+      "filtro_competicao": "Competition",
+      "filtro_treino": "Training",
+      "filtro_equipamento": "Gear",
+      "finalTitle": "Discipline. Focus. Grit.",
+      "finalText": "More than images: evolution, effort and competitive mindset.",
+      "lightboxCta": "Contact about this moment",
+      "scrollGallery": "Explore",
+      "viewPhoto": "View",
+      "cardCta": "Contact",
+      "cardCta_equipamento": "Shop",
+      "galeriaVazia": "No images in this category."
+    }
+  }
+}

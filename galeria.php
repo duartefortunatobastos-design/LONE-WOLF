@@ -40,9 +40,9 @@ require_once "includes/head.php";
     <div class="container">
 
         <header class="secao-titulo galeria-album-head reveal-page">
-            <p class="galeria-album-kicker" data-i18n="albumKicker">Arquivo</p>
+            <p class="galeria-album-kicker" data-i18n="albumKicker">Seleção</p>
             <h2 data-i18n="sectionTitle">Provas e treino</h2>
-            <p class="galeria-album-lead" data-i18n="sectionText">Competição, preparação e identidade — o caminho de Rui Bastos.</p>
+            <p class="galeria-album-lead" data-i18n="sectionText">Uma seleção de competição, preparação e identidade.</p>
             <p class="galeria-album-count"><?= (int) $galeriaTotal ?> <span data-i18n="albumCountLabel">fotografias</span></p>
         </header>
 
@@ -97,8 +97,8 @@ $pageTranslations = [
         "heroTitle" => "Galeria",
         "heroPhrase" => "Momentos de treino, competição e superação. Cada imagem conta uma parte da caminhada.",
         "sectionTitle" => "Provas e treino",
-        "sectionText" => "Competição, preparação e identidade — o caminho de Rui Bastos.",
-        "albumKicker" => "Arquivo",
+        "sectionText" => "Uma seleção de competição, preparação e identidade.",
+        "albumKicker" => "Seleção",
         "albumCountLabel" => "fotografias",
         "filtro_todos" => "Todos",
         "filtro_competicao" => "Competição",
@@ -119,8 +119,8 @@ $pageTranslations = [
         "heroTitle" => "Gallery",
         "heroPhrase" => "Training, racing and breakthrough moments. Every image tells part of the journey.",
         "sectionTitle" => "Racing and training",
-        "sectionText" => "Competition, preparation and identity — Rui Bastos’s path.",
-        "albumKicker" => "Archive",
+        "sectionText" => "A selection of competition, preparation and identity.",
+        "albumKicker" => "Selection",
         "albumCountLabel" => "photographs",
         "filtro_todos" => "All",
         "filtro_competicao" => "Competition",
@@ -158,6 +158,6 @@ window.galeriaFiltroInicial = <?= json_encode($filtroInicial, $jsonFlags) ?>;
 window.pageTranslations = <?= json_encode($pageTranslations, $jsonFlags) ?>;
 </script>
 <?php include "footer.php"; ?>
-<script src="assets/js/galeria.js?v=20260917a"></script>
+<script src="assets/js/galeria.js?v=20261214d"></script>
 </body>
 </html>

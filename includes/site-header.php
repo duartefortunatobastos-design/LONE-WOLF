@@ -8,6 +8,10 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+require_once __DIR__ . "/i18n-attr.php";
+$uiLabels = require __DIR__ . "/ui-labels.php";
+$siteLanguages = require __DIR__ . "/site-languages.php";
+
 $paginaAtual = basename($_SERVER['PHP_SELF']);
 $nomeUser = $_SESSION["nome"] ?? "";
 if ($nomeUser !== "") {
@@ -20,19 +24,19 @@ if ($nomeUser !== "") {
 }
 
 $navLinks = [
-    ["href" => "index.php", "pt" => "Início", "en" => "Home", "match" => ["index.php"]],
-    ["href" => "sobre.php", "pt" => "Atleta", "en" => "Athlete", "match" => ["sobre.php"]],
-    ["href" => "provas.php", "pt" => "Competições", "en" => "Competitions", "match" => ["provas.php"]],
-    ["href" => "galeria.php", "pt" => "Galeria", "en" => "Gallery", "match" => ["galeria.php"]],
-    ["href" => "loja.php", "pt" => "Loja", "en" => "Shop", "match" => ["loja.php", "produto.php", "carrinho.php", "checkout.php", "encomendas.php"]],
-    ["href" => "contatos.php", "pt" => "Contacto", "en" => "Contact", "match" => ["contatos.php"], "cta" => true],
+    ["href" => "index.php", "labelKey" => "home", "match" => ["index.php"]],
+    ["href" => "sobre.php", "labelKey" => "athlete", "match" => ["sobre.php"]],
+    ["href" => "provas.php", "labelKey" => "competitions", "match" => ["provas.php"]],
+    ["href" => "galeria.php", "labelKey" => "gallery", "match" => ["galeria.php"]],
+    ["href" => "loja.php", "labelKey" => "shop", "match" => ["loja.php", "produto.php", "carrinho.php", "checkout.php", "encomendas.php"]],
+    ["href" => "contatos.php", "labelKey" => "contact", "match" => ["contatos.php"], "cta" => true],
 ];
 
 $navMoreLinks = [
-    ["href" => "historia.php", "pt" => "História", "en" => "History", "match" => ["historia.php"]],
-    ["href" => "rotina.php", "pt" => "Treinos", "en" => "Training", "match" => ["rotina.php"]],
-    ["href" => "patrocinadores.php", "pt" => "Parceiros", "en" => "Partners", "match" => ["patrocinadores.php", "patrocinador1.php", "patrocinador2.php", "patrocinador3.php", "patrocinador4.php"]],
-    ["href" => "faq.php", "pt" => "FAQ", "en" => "FAQ", "match" => ["faq.php"]],
+    ["href" => "historia.php", "labelKey" => "history", "match" => ["historia.php"]],
+    ["href" => "rotina.php", "labelKey" => "training", "match" => ["rotina.php"]],
+    ["href" => "patrocinadores.php", "labelKey" => "partners", "match" => ["patrocinadores.php", "patrocinador1.php", "patrocinador2.php", "patrocinador3.php", "patrocinador4.php"]],
+    ["href" => "faq.php", "labelKey" => "faq", "match" => ["faq.php"]],
 ];
 
 $navMoreActive = false;
@@ -60,16 +64,18 @@ foreach ($navMoreLinks as $moreLink) {
                     <?php
                     $ativo = in_array($paginaAtual, $link["match"], true);
                     $classes = "lw-nav-link";
-                    if ($ativo) $classes .= " is-active";
-                    if (!empty($link["cta"])) $classes .= " is-cta";
+                    if ($ativo) {
+                        $classes .= " is-active";
+                    }
+                    if (!empty($link["cta"])) {
+                        $classes .= " is-cta";
+                    }
+                    $labelPack = $uiLabels[$link["labelKey"]] ?? [];
                     ?>
                     <li>
-                        <a
-                            href="<?= htmlspecialchars($link["href"]) ?>"
-                            class="<?= $classes ?>"
-                            data-pt="<?= htmlspecialchars($link["pt"]) ?>"
-                            data-en="<?= htmlspecialchars($link["en"]) ?>"
-                        ><?= htmlspecialchars($link["pt"]) ?></a>
+                        <a href="<?= htmlspecialchars($link["href"]) ?>" class="<?= $classes ?>">
+                            <span class="lw-i18n"<?= lw_i18n_attrs($labelPack) ?>><?= htmlspecialchars($labelPack["pt"] ?? "") ?></span>
+                        </a>
                     </li>
                 <?php endforeach; ?>
                 <li class="lw-nav-dropdown<?= $navMoreActive ? " is-active-group" : "" ?>">
@@ -78,19 +84,20 @@ foreach ($navMoreLinks as $moreLink) {
                         class="lw-nav-link lw-nav-dropdown-toggle<?= $navMoreActive ? " is-active" : "" ?>"
                         aria-expanded="false"
                         aria-haspopup="true"
-                        data-pt="Mais"
-                        data-en="More"
-                    >Mais <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                    >
+                        <span class="lw-i18n"<?= lw_i18n_attrs($uiLabels["more"]) ?>><?= htmlspecialchars($uiLabels["more"]["pt"]) ?></span>
+                        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                    </button>
                     <ul class="lw-nav-dropdown-menu">
                         <?php foreach ($navMoreLinks as $moreLink): ?>
-                            <?php $moreActive = in_array($paginaAtual, $moreLink["match"], true); ?>
+                            <?php
+                            $moreActive = in_array($paginaAtual, $moreLink["match"], true);
+                            $moreLabels = $uiLabels[$moreLink["labelKey"]] ?? [];
+                            ?>
                             <li>
-                                <a
-                                    href="<?= htmlspecialchars($moreLink["href"]) ?>"
-                                    class="<?= $moreActive ? "is-active" : "" ?>"
-                                    data-pt="<?= htmlspecialchars($moreLink["pt"]) ?>"
-                                    data-en="<?= htmlspecialchars($moreLink["en"]) ?>"
-                                ><?= htmlspecialchars($moreLink["pt"]) ?></a>
+                                <a href="<?= htmlspecialchars($moreLink["href"]) ?>" class="<?= $moreActive ? "is-active" : "" ?>">
+                                    <span class="lw-i18n"<?= lw_i18n_attrs($moreLabels) ?>><?= htmlspecialchars($moreLabels["pt"] ?? "") ?></span>
+                                </a>
                             </li>
                         <?php endforeach; ?>
                     </ul>
@@ -117,14 +124,54 @@ foreach ($navMoreLinks as $moreLink) {
                     </a>
                 <?php endif; ?>
 
-                <a href="logout.php" class="lw-tool-text" data-pt="Sair" data-en="Logout">Sair</a>
+                <a href="logout.php" class="lw-tool-text">
+                    <span class="lw-i18n"<?= lw_i18n_attrs($uiLabels["logout"]) ?>><?= htmlspecialchars($uiLabels["logout"]["pt"]) ?></span>
+                </a>
             <?php else: ?>
-                <a href="login.php" class="lw-tool-cta" data-pt="Entrar" data-en="Login">Entrar</a>
+                <a href="login.php" class="lw-tool-cta">
+                    <span class="lw-i18n"<?= lw_i18n_attrs($uiLabels["login"]) ?>><?= htmlspecialchars($uiLabels["login"]["pt"]) ?></span>
+                </a>
             <?php endif; ?>
 
-            <div class="lw-lang" role="group" aria-label="Idioma">
-                <button type="button" class="lw-lang-btn" data-lang="pt">PT</button>
-                <button type="button" class="lw-lang-btn" data-lang="en">EN</button>
+            <div class="lw-lang lw-lang-picker" id="lw-lang-picker">
+                <button
+                    type="button"
+                    class="lw-lang-current"
+                    id="lw-lang-toggle"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls="lw-lang-menu"
+                >
+                    <span class="lw-lang-flag" id="lw-lang-current-flag" aria-hidden="true">🇵🇹</span>
+                    <span class="lw-lang-code" id="lw-lang-current-code">PT</span>
+                    <i class="fa-solid fa-chevron-down lw-lang-chevron" aria-hidden="true"></i>
+                </button>
+                <div class="lw-lang-panel" id="lw-lang-menu" role="listbox" aria-label="<?= htmlspecialchars($uiLabels["lang_choose"]["pt"]) ?>" hidden>
+                    <p class="lw-lang-panel-title">
+                        <span class="lw-i18n"<?= lw_i18n_attrs($uiLabels["lang_choose"]) ?>><?= htmlspecialchars($uiLabels["lang_choose"]["pt"]) ?></span>
+                    </p>
+                    <ul class="lw-lang-list">
+                        <?php foreach ($siteLanguages as $lang): ?>
+                            <li>
+                                <button
+                                    type="button"
+                                    class="lw-lang-option"
+                                    role="option"
+                                    data-lang="<?= htmlspecialchars($lang["code"]) ?>"
+                                    data-html-lang="<?= htmlspecialchars($lang["html"]) ?>"
+                                    data-flag="<?= htmlspecialchars($lang["flag"]) ?>"
+                                    data-code-label="<?= htmlspecialchars(strtoupper(str_replace("-", " ", $lang["code"]))) ?>"
+                                >
+                                    <span class="lw-lang-option-flag" aria-hidden="true"><?= $lang["flag"] ?></span>
+                                    <span class="lw-lang-option-text">
+                                        <span class="lw-lang-option-name"><?= htmlspecialchars($lang["label"]) ?></span>
+                                        <span class="lw-lang-option-region"><?= htmlspecialchars($lang["region"]) ?></span>
+                                    </span>
+                                </button>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
             </div>
         </div>
 
@@ -141,3 +188,6 @@ foreach ($navMoreLinks as $moreLink) {
         </button>
     </div>
 </header>
+<script>
+window.SITE_LANGUAGES = <?= json_encode($siteLanguages, JSON_UNESCAPED_UNICODE) ?>;
+</script>

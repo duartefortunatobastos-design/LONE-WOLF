@@ -9,14 +9,57 @@ document.addEventListener("DOMContentLoaded", () => {
     let activeFilter = window.galeriaFiltroInicial || "todos";
     let isAnimating = false;
 
-    const getLang = () => localStorage.getItem("siteLanguage") || localStorage.getItem("lang") || "pt";
+    const getLang = () => {
+        const raw = localStorage.getItem("siteLanguage") || localStorage.getItem("lang") || "pt";
+        const codes = (window.SITE_LANGUAGES || []).map((item) => item.code);
+        if (codes.includes(raw)) return raw;
+        if (raw.startsWith("pt")) return codes.includes("pt") ? "pt" : raw;
+        return codes.includes("en") ? "en" : "pt";
+    };
 
-    const t = (key) => window.pageTranslations?.[getLang()]?.[key] || window.pageTranslations?.pt?.[key] || "";
+    const t = (key) => {
+        const lang = getLang();
+        const pages = window.pageTranslations || {};
+        return (
+            pages[lang]?.[key] ||
+            (lang.startsWith("pt") ? pages.pt?.[key] : undefined) ||
+            pages.en?.[key] ||
+            pages.pt?.[key] ||
+            ""
+        );
+    };
 
     const applyTranslations = () => {
         if (typeof window.setLanguage === "function") {
-            window.setLanguage(getLang());
+            const lang = getLang();
+            applyHeaderOnly(lang);
         }
+    };
+
+    const applyHeaderOnly = (lang) => {
+        const dictionary = (() => {
+            const pages = window.pageTranslations || {};
+            const l = lang;
+            return (
+                pages[l] ||
+                (l.startsWith("pt") ? pages.pt : null) ||
+                pages.en ||
+                pages.pt ||
+                null
+            );
+        })();
+        if (!dictionary) return;
+
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+            const key = element.getAttribute("data-i18n");
+            if (!key || !dictionary[key]) return;
+            const value = dictionary[key];
+            if (value.includes("\n") || value.includes("<br")) {
+                element.innerHTML = value.replace(/\n/g, "<br>");
+            } else {
+                element.textContent = value;
+            }
+        });
     };
 
     const filterItems = (categoria) => {
@@ -73,7 +116,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const btn = document.createElement("button");
         btn.type = "button";
         const orientacao = item.orientacao || "portrait";
-        btn.className = `galeria-lightbox-trigger album-shot album-shot--${orientacao} ${className}`.trim();
+        const feature = item.destaque ? "is-feature" : "";
+        const enquadramento = item.enquadramento === "topo" ? "album-shot--topo" : "";
+        btn.className = `galeria-lightbox-trigger album-shot album-shot--${orientacao} ${feature} ${enquadramento} ${className}`.trim();
         btn.dataset.img = encodeURI(item.imagem);
         btn.dataset.title = item.titulo;
         btn.dataset.desc = item.descricao;
@@ -417,6 +462,10 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     filtersNav?.addEventListener("click", onFilterClick);
+
+    document.addEventListener("lw:language-changed", () => {
+        renderGallery(activeFilter, false);
+    });
 
     initSmoothScroll();
     initHeroParallax();

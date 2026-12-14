@@ -358,8 +358,9 @@
 
 .pagina-galeria .galeria-album {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: 14px;
     column-count: unset;
     column-gap: unset;
 }
@@ -374,6 +375,30 @@
     min-height: 0 !important;
     break-inside: auto;
     overflow: hidden;
+    border-radius: 2px;
+    background: #121212;
+}
+
+.pagina-galeria .galeria-album .album-shot--landscape {
+    grid-column: span 2;
+    aspect-ratio: 3 / 2;
+}
+
+.pagina-galeria .galeria-album .album-shot--square {
+    aspect-ratio: 3 / 4;
+}
+
+.pagina-galeria .galeria-album .album-shot--square img {
+    object-position: center center;
+}
+
+.pagina-galeria .galeria-album .is-feature.album-shot--portrait,
+.pagina-galeria .galeria-album .is-feature.album-shot--square {
+    grid-column: span 2;
+    grid-row: span 2;
+    aspect-ratio: auto;
+    height: 100% !important;
+    align-self: stretch;
 }
 
 .pagina-galeria .galeria-album .galeria-picture,
@@ -389,21 +414,30 @@
     width: 100%;
     height: 100% !important;
     object-fit: cover !important;
+    object-position: center 42%;
+}
+
+.pagina-galeria .galeria-album .album-shot--topo img {
+    object-position: center top;
+}
+
+.pagina-galeria .galeria-album .album-shot--landscape img {
     object-position: center center;
 }
 
 @media (max-width: 980px) {
     .pagina-galeria .galeria-album {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-count: unset;
-    }
-}
-
-@media (max-width: 640px) {
-    .pagina-galeria .galeria-album {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
         column-count: unset;
+    }
+
+    .pagina-galeria .galeria-album .is-feature.album-shot--portrait,
+    .pagina-galeria .galeria-album .is-feature.album-shot--square {
+        grid-column: span 2;
+        grid-row: span 1;
+        aspect-ratio: 4 / 5;
+        height: auto !important;
     }
 }
 
@@ -442,10 +476,15 @@ body.lw-enhanced.pagina-galeria .galeria-card,
     display: none;
 }
 
-.pagina-galeria .galeria-lightbox-trigger:hover {
-    transform: translateY(-4px);
+body.lw-enhanced.pagina-galeria .galeria-album .galeria-card,
+body.lw-enhanced.pagina-galeria .galeria-album .galeria-card:hover,
+.pagina-galeria .galeria-album .galeria-lightbox-trigger,
+.pagina-galeria .galeria-album .galeria-lightbox-trigger:hover {
+    transform: none !important;
     border: none !important;
     box-shadow: none !important;
+    background: #121212;
+    border-radius: 2px;
 }
 
 .pagina-galeria .galeria-picture {

@@ -4,104 +4,464 @@ $baseDir = dirname(__DIR__);
 $provasDir = $baseDir . DIRECTORY_SEPARATOR . "IMAGENS" . DIRECTORY_SEPARATOR . "provas";
 
 $curated = [
-    "FOTO_PORTO.jpg" => [
+    [
+        "ficheiro" => "FOTO_PORTO.jpg",
         "id" => "competicao-porto",
         "categoria" => "competicao",
-        "tag" => "Maratona Porto",
+        "tag" => "Maratona do Porto",
         "tag_en" => "Porto Marathon",
         "titulo" => "Competição",
         "titulo_en" => "Competition",
-        "descricao" => "Onde a mente e o corpo são postos à prova.",
-        "descricao_en" => "Where mind and body are tested.",
+        "descricao" => "A ponte, o ritmo e a prova.",
+        "descricao_en" => "The bridge, the pace and the race.",
         "destaque" => true,
     ],
-    "PAI_4.jpeg" => [
+    [
+        "ficheiro" => "prostata-2024-podio.jpg",
+        "id" => "competicao-prostata-2024",
+        "categoria" => "competicao",
+        "tag" => "Corrida da Próstata",
+        "tag_en" => "Prostate Race",
+        "titulo" => "No pódio",
+        "titulo_en" => "On the podium",
+        "descricao" => "2.º lugar, dorsal 135.",
+        "descricao_en" => "2nd place, bib 135.",
+    ],
+    [
+        "ficheiro" => "PAI_4.jpeg",
         "id" => "competicao-madrid",
         "categoria" => "competicao",
-        "tag" => "Maratona Madrid",
+        "tag" => "Maratona de Madrid",
         "tag_en" => "Madrid Marathon",
-        "titulo" => "Espírito Lone Wolf",
-        "titulo_en" => "Lone Wolf Spirit",
-        "descricao" => "Foco, garra e consistência em cada desafio.",
-        "descricao_en" => "Focus, grit and consistency in every challenge.",
-        "destaque" => true,
+        "titulo" => "Madrid",
+        "titulo_en" => "Madrid",
+        "descricao" => "254.º lugar na geral, 38.º no escalão, 2.º português na geral e 1.º português no escalão.",
+        "descricao_en" => "254th overall, 38th in the age group, 2nd Portuguese overall and 1st Portuguese in the age group.",
     ],
-    "PAI_3.jpeg" => [
-        "id" => "competicao-ispcsi",
-        "categoria" => "competicao",
-        "tag" => "Corrida ISPCSI",
-        "tag_en" => "ISPCSI Race",
-        "titulo" => "Ritmo de Prova",
-        "titulo_en" => "Race Pace",
-        "descricao" => "Cada quilómetro conta na construção do resultado.",
-        "descricao_en" => "Every kilometre counts towards the result.",
-    ],
-    "PAI_2.jpeg" => [
+    [
+        "ficheiro" => "PAI_2.jpeg",
         "id" => "treino-fatima",
         "categoria" => "treino",
         "tag" => "Corrida até Fátima",
         "tag_en" => "Run to Fátima",
         "titulo" => "Resistência",
         "titulo_en" => "Endurance",
-        "descricao" => "Superar distâncias com foco e determinação.",
-        "descricao_en" => "Overcoming distances with focus and determination.",
+        "descricao" => "Distância longa, passo firme.",
+        "descricao_en" => "Long distance, steady stride.",
     ],
-    "PAI_1.jpeg" => [
+    [
+        "ficheiro" => "WhatsApp Image 2026-09-17 at 15.45.11.jpeg",
+        "id" => "competicao-silvestre-dois",
+        "categoria" => "competicao",
+        "tag" => "São Silvestre",
+        "tag_en" => "São Silvestre",
+        "titulo" => "Pai e filho",
+        "titulo_en" => "Father and son",
+        "descricao" => "Lado a lado, no fim da São Silvestre.",
+        "descricao_en" => "Side by side, at the end of São Silvestre.",
+    ],
+    [
+        "ficheiro" => "competicao-estrada-nacional.jpg",
+        "id" => "competicao-estrada-nacional",
+        "categoria" => "competicao",
+        "tag" => "Campeonatos",
+        "tag_en" => "Championships",
+        "titulo" => "Na curva",
+        "titulo_en" => "On the bend",
+        "descricao" => "A estrada dos campeonatos nacionais.",
+        "descricao_en" => "The road of the national championships.",
+    ],
+    [
+        "ficheiro" => "treino-n2-grupo.jpg",
+        "id" => "treino-n2-grupo",
+        "categoria" => "treino",
+        "tag" => "Treino N2",
+        "tag_en" => "N2 training",
+        "titulo" => "Sem parar",
+        "titulo_en" => "Without stopping",
+        "descricao" => "23,84 km em grupo, a correr a N2.",
+        "descricao_en" => "23.84 km as a group, running at N2.",
+    ],
+    [
+        "ficheiro" => "WhatsApp Image 2026-09-17 at 15.40.33 (1).jpeg",
+        "id" => "competicao-chuva",
+        "categoria" => "competicao",
+        "tag" => "Campeonatos",
+        "tag_en" => "Championships",
+        "titulo" => "Na chuva",
+        "titulo_en" => "In the rain",
+        "descricao" => "O grupo, a água e o ritmo de prova.",
+        "descricao_en" => "The pack, the rain and race pace.",
+    ],
+    [
+        "ficheiro" => "lagos-2026-ponte.jpg",
+        "id" => "competicao-lagos-2026",
+        "categoria" => "competicao",
+        "tag" => "Meia do Algarve",
+        "tag_en" => "Algarve Half",
+        "titulo" => "Lagos",
+        "titulo_en" => "Lagos",
+        "descricao" => "Meia Maratona Internacional do Algarve, 15 de novembro de 2026.",
+        "descricao_en" => "Algarve International Half Marathon, 15 November 2026.",
+    ],
+    [
+        "ficheiro" => "aveiro-2024-finisher.jpg",
+        "id" => "competicao-aveiro-2024",
+        "categoria" => "competicao",
+        "tag" => "Maratona de Aveiro",
+        "tag_en" => "Aveiro Marathon",
+        "titulo" => "Finisher",
+        "titulo_en" => "Finisher",
+        "descricao" => "Maratona da Europa, 28 de abril de 2024.",
+        "descricao_en" => "Europe Marathon, 28 April 2024.",
+    ],
+    [
+        "ficheiro" => "WhatsApp Image 2026-09-17 at 15.43.40.jpeg",
+        "id" => "competicao-estrada",
+        "categoria" => "competicao",
+        "tag" => "Meia maratona",
+        "tag_en" => "Half marathon",
+        "titulo" => "Estrada aberta",
+        "titulo_en" => "Open road",
+        "descricao" => "Frente da prova, sem perder a postura.",
+        "descricao_en" => "At the front, still composed.",
+    ],
+    [
+        "ficheiro" => "WhatsApp Image 2026-09-17 at 15.46.50 (3).jpeg",
+        "id" => "competicao-perfil",
+        "categoria" => "competicao",
+        "tag" => "Corrida solidária",
+        "tag_en" => "Charity race",
+        "titulo" => "Perfil",
+        "titulo_en" => "Profile",
+        "descricao" => "Passada completa, vista de lado.",
+        "descricao_en" => "Full stride, seen from the side.",
+        "enquadramento" => "topo",
+    ],
+    [
+        "ficheiro" => "WhatsApp Image 2026-09-17 at 15.49.18 (1).jpeg",
+        "id" => "competicao-ponte-noite",
+        "categoria" => "competicao",
+        "tag" => "Noite",
+        "tag_en" => "Night",
+        "titulo" => "Sob as luzes",
+        "titulo_en" => "Under the lights",
+        "descricao" => "Prova noturna, ponte iluminada.",
+        "descricao_en" => "Night race, lit bridge.",
+    ],
+    [
+        "ficheiro" => "PAI_3.jpeg",
+        "id" => "competicao-ispcsi",
+        "categoria" => "competicao",
+        "tag" => "Corrida ISPCSI",
+        "tag_en" => "ISPCSI Race",
+        "titulo" => "Depois do esforço",
+        "titulo_en" => "After the effort",
+        "descricao" => "A celebração, ainda em prova.",
+        "descricao_en" => "The celebration, still in the race.",
+    ],
+    [
+        "ficheiro" => "PAI_1.jpeg",
         "id" => "treino-foco",
         "categoria" => "treino",
         "tag" => "Foco",
         "tag_en" => "Focus",
-        "titulo" => "Mente no Alvo",
-        "titulo_en" => "Mind on Target",
-        "descricao" => "Foco total. Nada tira do caminho.",
-        "descricao_en" => "Total focus. Nothing gets in the way.",
+        "titulo" => "Mente no alvo",
+        "titulo_en" => "Mind on target",
+        "descricao" => "Atenção toda na passada.",
+        "descricao_en" => "All attention on the stride.",
     ],
-    "foto_atleta.png" => [
+    [
+        "ficheiro" => "WhatsApp Image 2026-09-17 at 15.45.11 (2).jpeg",
+        "id" => "competicao-noite-grupo",
+        "categoria" => "competicao",
+        "tag" => "São Silvestre",
+        "tag_en" => "São Silvestre",
+        "titulo" => "Equipa",
+        "titulo_en" => "Team",
+        "descricao" => "A noite da São Silvestre, em conjunto.",
+        "descricao_en" => "São Silvestre night, together.",
+    ],
+    [
+        "ficheiro" => "lagos-2026-dois.jpg",
+        "id" => "competicao-lagos-2026-dois",
+        "categoria" => "competicao",
+        "tag" => "Meia do Algarve",
+        "tag_en" => "Algarve Half",
+        "titulo" => "Depois da meta",
+        "titulo_en" => "After the finish",
+        "descricao" => "À beira-mar, em Lagos.",
+        "descricao_en" => "By the water in Lagos.",
+    ],
+    [
+        "ficheiro" => "treino-falesia.jpg",
+        "id" => "treino-falesia",
+        "categoria" => "treino",
+        "tag" => "Treino",
+        "tag_en" => "Training",
+        "titulo" => "No alto",
+        "titulo_en" => "Up high",
+        "descricao" => "A falésia, o mar e a subida.",
+        "descricao_en" => "The cliff, the sea and the climb.",
+    ],
+    [
+        "ficheiro" => "WhatsApp Image 2026-09-17 at 15.39.37 (1).jpeg",
+        "id" => "competicao-meta",
+        "categoria" => "competicao",
+        "tag" => "Meta",
+        "tag_en" => "Finish",
+        "titulo" => "Chegada",
+        "titulo_en" => "Finish",
+        "descricao" => "O momento em que a prova fecha.",
+        "descricao_en" => "The moment the race closes.",
+    ],
+    [
+        "ficheiro" => "WhatsApp Image 2026-09-17 at 15.43.40 (1).jpeg",
+        "id" => "competicao-meta-arco",
+        "categoria" => "competicao",
+        "tag" => "Meia maratona",
+        "tag_en" => "Half marathon",
+        "titulo" => "Na meta",
+        "titulo_en" => "At the finish",
+        "descricao" => "A cruzar a linha, com o relógio em 01:22:22.",
+        "descricao_en" => "Crossing the line, with the clock at 01:22:22.",
+    ],
+    [
+        "ficheiro" => "WhatsApp Image 2026-09-17 at 15.48.37 (1).jpeg",
+        "id" => "competicao-marginal",
+        "categoria" => "competicao",
+        "tag" => "Prova",
+        "tag_en" => "Race",
+        "titulo" => "À beira-rio",
+        "titulo_en" => "By the river",
+        "descricao" => "Percurso aberto, junto à água.",
+        "descricao_en" => "Open course, along the water.",
+    ],
+    [
+        "ficheiro" => "competicao-pai-filho.jpg",
+        "id" => "competicao-pai-filho",
+        "categoria" => "competicao",
+        "tag" => "Pai e filho",
+        "tag_en" => "Father and son",
+        "titulo" => "Os dois",
+        "titulo_en" => "The two of them",
+        "descricao" => "Medalha de 2.º, pai e filho.",
+        "descricao_en" => "2nd-place medals, father and son.",
+    ],
+    [
+        "ficheiro" => "WhatsApp Image 2026-09-17 at 15.46.50.jpeg",
+        "id" => "competicao-passada",
+        "categoria" => "competicao",
+        "tag" => "Corrida solidária",
+        "tag_en" => "Charity race",
+        "titulo" => "Passada",
+        "titulo_en" => "Stride",
+        "descricao" => "Ritmo limpo a meio da prova.",
+        "descricao_en" => "Clean rhythm in the middle of the race.",
+    ],
+    [
+        "ficheiro" => "aveiro-2023-medalha.jpg",
+        "id" => "competicao-aveiro-2023",
+        "categoria" => "competicao",
+        "tag" => "Maratona de Aveiro",
+        "tag_en" => "Aveiro Marathon",
+        "titulo" => "Medalha",
+        "titulo_en" => "Medal",
+        "descricao" => "Maratona da Europa, abril de 2023.",
+        "descricao_en" => "Europe Marathon, April 2023.",
+    ],
+    [
+        "ficheiro" => "hamburgo-2026-medalha.jpg",
+        "id" => "competicao-hamburgo-2026",
+        "categoria" => "competicao",
+        "tag" => "Meia de Hamburgo",
+        "tag_en" => "Hamburg Half",
+        "titulo" => "Medalha",
+        "titulo_en" => "Medal",
+        "descricao" => "Hella Hamburg Halbmarathon, 25 de outubro de 2026.",
+        "descricao_en" => "Hella Hamburg Half Marathon, 25 October 2026.",
+    ],
+    [
+        "ficheiro" => "WhatsApp Image 2026-09-17 at 15.43.41.jpeg",
+        "id" => "competicao-partida",
+        "categoria" => "competicao",
+        "tag" => "Partida",
+        "tag_en" => "Start",
+        "titulo" => "À saída",
+        "titulo_en" => "Out of the start",
+        "descricao" => "Os primeiros metros da meia maratona.",
+        "descricao_en" => "The first metres of the half marathon.",
+    ],
+    [
+        "ficheiro" => "EU_PAI.png",
+        "id" => "treino-eu-pai",
+        "categoria" => "treino",
+        "tag" => "Treino",
+        "tag_en" => "Training",
+        "titulo" => "A dois",
+        "titulo_en" => "Side by side",
+        "descricao" => "Treino de manhã, lado a lado.",
+        "descricao_en" => "Morning training, side by side.",
+    ],
+    [
+        "ficheiro" => "foto_atleta.png",
         "id" => "equipamento",
         "categoria" => "equipamento",
         "tag" => "Equipamento",
         "tag_en" => "Gear",
         "titulo" => "Lone Wolf",
         "titulo_en" => "Lone Wolf",
-        "descricao" => "Identidade, disciplina e mentalidade competitiva.",
-        "descricao_en" => "Identity, discipline and competitive mindset.",
+        "descricao" => "O equipamento e a identidade.",
+        "descricao_en" => "The kit and the identity.",
         "cta" => "loja.php",
         "cta_label" => "Ver loja",
         "cta_label_en" => "Shop",
     ],
-    "EU_PAI.png" => [
-        "id" => "treino-eu-pai",
+    [
+        "ficheiro" => "WhatsApp Image 2026-09-17 at 15.49.19 (1).jpeg",
+        "id" => "competicao-noite",
+        "categoria" => "competicao",
+        "tag" => "Noite",
+        "tag_en" => "Night",
+        "titulo" => "Noite de prova",
+        "titulo_en" => "Race night",
+        "descricao" => "Foco quando a luz já é artificial.",
+        "descricao_en" => "Focus once the light is artificial.",
+    ],
+    [
+        "ficheiro" => "WhatsApp Image 2026-09-17 at 15.40.33 (2).jpeg",
+        "id" => "competicao-grupo",
+        "categoria" => "competicao",
+        "tag" => "Campeonatos",
+        "tag_en" => "Championships",
+        "titulo" => "No grupo",
+        "titulo_en" => "In the pack",
+        "descricao" => "Competir lado a lado.",
+        "descricao_en" => "Racing side by side.",
+    ],
+    [
+        "ficheiro" => "hamburgo-2026-dorsal.jpg",
+        "id" => "competicao-hamburgo-2026-dorsal",
+        "categoria" => "competicao",
+        "tag" => "Meia de Hamburgo",
+        "tag_en" => "Hamburg Half",
+        "titulo" => "Dorsal",
+        "titulo_en" => "Bib",
+        "descricao" => "O dorsal da meia maratona de Hamburgo.",
+        "descricao_en" => "The bib from the Hamburg half marathon.",
+    ],
+    [
+        "ficheiro" => "treino-n2.jpg",
+        "id" => "treino-n2",
         "categoria" => "treino",
-        "tag" => "Atleta",
-        "tag_en" => "Athlete",
-        "titulo" => "Lone Wolf",
-        "titulo_en" => "Lone Wolf",
-        "descricao" => "A caminhada, o método e a identidade.",
-        "descricao_en" => "The journey, the method and the identity.",
+        "tag" => "Treino N2",
+        "tag_en" => "N2 training",
+        "titulo" => "Ao quilómetro",
+        "titulo_en" => "By the kilometre",
+        "descricao" => "Depois dos 23,84 km.",
+        "descricao_en" => "After the 23.84 km.",
+    ],
+    [
+        "ficheiro" => "lisboa-2023-podio.jpg",
+        "id" => "competicao-lisboa-2023",
+        "categoria" => "competicao",
+        "tag" => "Maratona de Lisboa",
+        "tag_en" => "Lisbon Marathon",
+        "titulo" => "No pódio",
+        "titulo_en" => "On the podium",
+        "descricao" => "Maratona de Lisboa, outubro de 2023.",
+        "descricao_en" => "Lisbon Marathon, October 2023.",
+    ],
+    [
+        "ficheiro" => "treino-sinal.jpg",
+        "id" => "treino-sinal",
+        "categoria" => "treino",
+        "tag" => "Treino",
+        "tag_en" => "Training",
+        "titulo" => "Em frente",
+        "titulo_en" => "Forward",
+        "descricao" => "Ao fim do dia, ainda a apontar o caminho.",
+        "descricao_en" => "At the end of the day, still pointing the way.",
+    ],
+    [
+        "ficheiro" => "WhatsApp Image 2026-09-17 at 15.42.10.jpeg",
+        "id" => "competicao-cais",
+        "categoria" => "competicao",
+        "tag" => "No cais",
+        "tag_en" => "On the quay",
+        "titulo" => "Junto à água",
+        "titulo_en" => "By the water",
+        "descricao" => "Passada aberta, com o rio ao lado.",
+        "descricao_en" => "Open stride, with the river alongside.",
+    ],
+    [
+        "ficheiro" => "bilbau-2024-medalha.jpg",
+        "id" => "competicao-bilbau-2024",
+        "categoria" => "competicao",
+        "tag" => "Maratona de Bilbau",
+        "tag_en" => "Bilbao Marathon",
+        "titulo" => "Medalha",
+        "titulo_en" => "Medal",
+        "descricao" => "Bilbao Night Marathon, com a aranha atrás.",
+        "descricao_en" => "Bilbao Night Marathon, with the spider behind.",
+    ],
+    [
+        "ficheiro" => "lagos-2025-ponte.jpg",
+        "id" => "competicao-lagos-2025",
+        "categoria" => "competicao",
+        "tag" => "Meia de Lagos",
+        "tag_en" => "Lagos Half",
+        "titulo" => "Na ponte",
+        "titulo_en" => "On the bridge",
+        "descricao" => "Meia Internacional de Lagos, novembro de 2025.",
+        "descricao_en" => "Lagos International Half, November 2025.",
+    ],
+    [
+        "ficheiro" => "odivelas-2025-meta.jpg",
+        "id" => "competicao-odivelas-2025",
+        "categoria" => "competicao",
+        "tag" => "Meia de Odivelas",
+        "tag_en" => "Odivelas Half",
+        "titulo" => "No relógio",
+        "titulo_en" => "On the watch",
+        "descricao" => "Meia de Odivelas-Loures-Odivelas, 21 de setembro de 2025.",
+        "descricao_en" => "Odivelas-Loures Half, 21 September 2025.",
+    ],
+    [
+        "ficheiro" => "aveiro-2023-dorsal.jpg",
+        "id" => "competicao-aveiro-2023-dorsal",
+        "categoria" => "competicao",
+        "tag" => "Maratona de Aveiro",
+        "tag_en" => "Aveiro Marathon",
+        "titulo" => "Dorsal 981",
+        "titulo_en" => "Bib 981",
+        "descricao" => "Maratona da Europa, 23 de abril de 2023.",
+        "descricao_en" => "Europe Marathon, 23 April 2023.",
+    ],
+    [
+        "ficheiro" => "descobrimentos-2025-medalha.jpg",
+        "id" => "competicao-descobrimentos-2025",
+        "categoria" => "competicao",
+        "tag" => "Descobrimentos",
+        "tag_en" => "Descobrimentos",
+        "titulo" => "Medalha",
+        "titulo_en" => "Medal",
+        "descricao" => "Meia dos Descobrimentos, dorsal 1209.",
+        "descricao_en" => "Descobrimentos Half, bib 1209.",
+    ],
+    [
+        "ficheiro" => "tomar-2024-medalha.jpg",
+        "id" => "competicao-tomar-2024",
+        "categoria" => "competicao",
+        "tag" => "Campeonatos",
+        "tag_en" => "Championships",
+        "titulo" => "Medalha",
+        "titulo_en" => "Medal",
+        "descricao" => "Campeonato Nacional de Estrada, Tomar.",
+        "descricao_en" => "National road championship, Tomar.",
+        "enquadramento" => "topo",
     ],
 ];
-
-$series = [
-    "15.39.37" => ["tag" => "Ritmo", "tag_en" => "Race pace", "titulo" => "Em prova", "titulo_en" => "In the race", "descricao" => "Cadência, foco e presença na estrada.", "descricao_en" => "Cadence, focus and presence on the road."],
-    "15.40.33" => ["tag" => "Percurso", "tag_en" => "Course", "titulo" => "No caminho", "titulo_en" => "On the course", "descricao" => "Quilómetros de trabalho e consistência.", "descricao_en" => "Kilometres of work and consistency."],
-    "15.42.10" => ["tag" => "Prova", "tag_en" => "Race", "titulo" => "Competição", "titulo_en" => "Competition", "descricao" => "O esforço no momento certo.", "descricao_en" => "Effort at the right moment."],
-    "15.43.40" => ["tag" => "Prova", "tag_en" => "Race", "titulo" => "Firmeza", "titulo_en" => "Composure", "descricao" => "Postura de prova até ao fim.", "descricao_en" => "Race composure through to the end."],
-    "15.43.41" => ["tag" => "Prova", "tag_en" => "Race", "titulo" => "Firmeza", "titulo_en" => "Composure", "descricao" => "Postura de prova até ao fim.", "descricao_en" => "Race composure through to the end."],
-    "15.45.11" => ["tag" => "Prova", "tag_en" => "Race", "titulo" => "Detalhe", "titulo_en" => "Detail", "descricao" => "Os pormenores que constroem o resultado.", "descricao_en" => "The details that build the result."],
-    "15.46.49" => ["tag" => "Competição", "tag_en" => "Competition", "titulo" => "Ritmo de elite", "titulo_en" => "Elite pace", "descricao" => "Fotografia de prova. Sem atalhos.", "descricao_en" => "Race photography. No shortcuts."],
-    "15.46.50" => ["tag" => "Competição", "tag_en" => "Competition", "titulo" => "Ritmo de elite", "titulo_en" => "Elite pace", "descricao" => "Fotografia de prova. Sem atalhos.", "descricao_en" => "Race photography. No shortcuts."],
-    "15.48.37" => ["tag" => "Meta", "tag_en" => "Finish", "titulo" => "Chegada", "titulo_en" => "Finish", "descricao" => "O fecho da prova, com tudo o que ficou para trás.", "descricao_en" => "The close of the race, with everything left behind."],
-    "15.48.38" => ["tag" => "Meta", "tag_en" => "Finish", "titulo" => "Chegada", "titulo_en" => "Finish", "descricao" => "O fecho da prova, com tudo o que ficou para trás.", "descricao_en" => "The close of the race, with everything left behind."],
-    "15.48.39" => ["tag" => "Meta", "tag_en" => "Finish", "titulo" => "Chegada", "titulo_en" => "Finish", "descricao" => "O fecho da prova, com tudo o que ficou para trás.", "descricao_en" => "The close of the race, with everything left behind."],
-    "15.49.18" => ["tag" => "Meta", "tag_en" => "Finish", "titulo" => "Depois da linha", "titulo_en" => "After the line", "descricao" => "O momento a seguir ao esforço.", "descricao_en" => "The moment after the effort."],
-    "15.49.19" => ["tag" => "Meta", "tag_en" => "Finish", "titulo" => "Depois da linha", "titulo_en" => "After the line", "descricao" => "O momento a seguir ao esforço.", "descricao_en" => "The moment after the effort."],
-];
-
-$galeriaSlug = static function (string $name): string {
-    $slug = strtolower(preg_replace('/[^a-zA-Z0-9]+/', "-", pathinfo($name, PATHINFO_FILENAME)) ?? "");
-    $slug = trim($slug, "-");
-    return $slug !== "" ? $slug : "foto";
-};
 
 $galeriaOrientacao = static function (string $absPath): string {
     $size = @getimagesize($absPath);
@@ -118,68 +478,14 @@ $galeriaOrientacao = static function (string $absPath): string {
     return "square";
 };
 
-$found = [];
-if (is_dir($provasDir)) {
-    foreach (scandir($provasDir) ?: [] as $file) {
-        if ($file === "." || $file === "..") {
-            continue;
-        }
-        if (!preg_match('/\.(jpe?g|png|webp)$/i', $file)) {
-            continue;
-        }
-        $found[] = $file;
-    }
-}
-
-$priority = array_keys($curated);
-usort($found, static function (string $a, string $b) use ($priority): int {
-    $ia = array_search($a, $priority, true);
-    $ib = array_search($b, $priority, true);
-    $ia = $ia === false ? PHP_INT_MAX : $ia;
-    $ib = $ib === false ? PHP_INT_MAX : $ib;
-    if ($ia !== $ib) {
-        return $ia <=> $ib;
-    }
-    return strnatcasecmp($a, $b);
-});
-
 $items = [];
-$usedIds = [];
-
-foreach ($found as $file) {
+foreach ($curated as $meta) {
+    $file = $meta["ficheiro"];
+    unset($meta["ficheiro"]);
     $abs = $provasDir . DIRECTORY_SEPARATOR . $file;
-    $meta = $curated[$file] ?? null;
-
-    if ($meta === null) {
-        $batch = null;
-        foreach ($series as $key => $data) {
-            if (str_contains($file, $key)) {
-                $batch = $data;
-                break;
-            }
-        }
-        $meta = ($batch ?? [
-            "tag" => "Prova",
-            "tag_en" => "Race",
-            "titulo" => "Em prova",
-            "titulo_en" => "In the race",
-            "descricao" => "Momento de competição Lone Wolf.",
-            "descricao_en" => "A Lone Wolf race moment.",
-        ]) + [
-            "id" => "prova-" . $galeriaSlug($file),
-            "categoria" => "competicao",
-            "destaque" => false,
-        ];
+    if (!is_file($abs)) {
+        continue;
     }
-
-    $id = $meta["id"];
-    $n = 2;
-    while (isset($usedIds[$id])) {
-        $id = $meta["id"] . "-" . $n;
-        $n++;
-    }
-    $usedIds[$id] = true;
-    $meta["id"] = $id;
     $meta["imagem"] = "IMAGENS/provas/" . $file;
     $meta["orientacao"] = $galeriaOrientacao($abs);
     $meta["destaque"] = !empty($meta["destaque"]);

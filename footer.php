@@ -76,7 +76,18 @@
 
 <?php include __DIR__ . "/cookie-banner.php"; ?>
 
-<script src="assets/js/main.js?v=20260820s"></script>
+<?php
+require_once __DIR__ . "/includes/i18n/loader.php";
+$lwI18nLocal = $GLOBALS["lw_page_i18n_local"] ?? ($pageTranslations ?? null);
+if (!is_array($lwI18nLocal)) {
+    $lwI18nLocal = [];
+}
+$lwI18nFull = lw_i18n_build_full_page_translations(lw_i18n_page_id(), $lwI18nLocal);
+lw_i18n_emit_merge_script($lwI18nFull);
+?>
+
+<script src="assets/js/i18n-locales.js?v=20261214g"></script>
+<script src="assets/js/main.js?v=20261214g"></script>
 <?php if (isset($_SESSION["user_id"]) && ($_SESSION["tipo"] ?? "") !== "admin"): ?>
 <script src="assets/js/chat.js"></script>
 <script>

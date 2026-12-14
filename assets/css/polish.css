@@ -79,8 +79,7 @@ section + section {
     color: var(--lw-line);
 }
 
-/* Botões de idioma */
-.lw-lang-btn.active {
-    color: var(--lw-line) !important;
-    font-weight: 700;
+/* Seletor de idioma */
+.lw-lang-option.is-active .lw-lang-option-name {
+    color: var(--lw-line);
 }

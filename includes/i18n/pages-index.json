@@ -1,0 +1,24 @@
+{
+  "pages": [
+    "carrinho",
+    "checkout",
+    "contatos",
+    "encomenda-sucesso",
+    "encomendas",
+    "faq",
+    "historia",
+    "index",
+    "patrocinador1",
+    "patrocinador2",
+    "patrocinador3",
+    "patrocinador4",
+    "patrocinadores",
+    "provas",
+    "rotina",
+    "sobre",
+    "includes__historia",
+    "includes__loja-conteudo",
+    "includes__loja-em-breve",
+    "includes__sobre"
+  ]
+}
