@@ -1,7 +1,7 @@
 <?php
 
 return [
-    "codigo" => "Rui10",
+    "codigo" => "LONEWOLF",
     "loja_url" => "https://b-run.es",
     "destaque" => [
         "nome" => "GCarbon 3 Turbo",

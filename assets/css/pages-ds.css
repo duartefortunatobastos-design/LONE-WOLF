@@ -522,6 +522,14 @@ body.lw-enhanced .faq-page .cta-box p {
     color: var(--color-text-secondary);
 }
 
+.faq-page .faq-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 18px;
+}
+
 .patrocinadores-page,
 .patrocinadores-page .section,
 body.lw-enhanced .patrocinadores-page .section,

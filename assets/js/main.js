@@ -134,6 +134,13 @@
         }
     }
 
+    function langFlagSrc(iso) {
+        const code = String(iso || "pt")
+            .toLowerCase()
+            .replace(/[^a-z]/g, "");
+        return `assets/flags/${code || "pt"}.svg`;
+    }
+
     function updateLanguageSwitcher(lang) {
         const flagEl = document.getElementById("lw-lang-current-flag");
         const codeEl = document.getElementById("lw-lang-current-code");
@@ -145,7 +152,12 @@
             button.setAttribute("aria-selected", active ? "true" : "false");
         });
 
-        if (meta && flagEl) flagEl.textContent = meta.flag;
+        if (meta && flagEl) {
+            const iso =
+                meta.iso ||
+                (lang === "pt-br" ? "br" : lang === "uk" ? "ua" : lang === "zh" ? "cn" : lang.split("-")[0]);
+            flagEl.src = langFlagSrc(iso);
+        }
         if (codeEl) {
             codeEl.textContent =
                 lang === "pt-br" ? "BR" : lang.split("-")[0].toUpperCase();

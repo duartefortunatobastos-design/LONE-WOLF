@@ -4,7 +4,8 @@ require_once "includes/init.php";
 $brunLoja = require __DIR__ . "/includes/brun-loja-data.php";
 $brunDestaque = $brunLoja["destaque"];
 $brunProdutos = $brunLoja["produtos"];
-$brunCodigo = $brunLoja["codigo"];
+/** Código B-Run no checkout (aceita LONEWOLF / Lonewolf / LoneWolf). Ver também includes/brun-loja-data.php */
+$brunCodigo = "LONEWOLF";
 $brunLojaUrl = $brunLoja["loja_url"];
 
 function brun_url_produto(string $handle): string
@@ -67,10 +68,10 @@ require_once "includes/head.php";
                     <ol class="brun-promo-steps">
                         <li data-i18n="step1">Escolhe o modelo e carrega em Comprar</li>
                         <li data-i18n="step2">És redirecionado para b-run.es</li>
-                        <li data-i18n="step3">No checkout, introduz o código <strong>Rui10</strong></li>
+                        <li data-i18n="step3">No checkout, introduz o código <strong>LONEWOLF</strong></li>
                     </ol>
                 </div>
-                <div class="brun-code-card" aria-label="Código promocional">
+                <div class="brun-code-card" aria-label="Código promocional" data-promo-code="<?= htmlspecialchars($brunCodigo) ?>">
                     <span class="brun-code-label" data-i18n="codeLabel">O teu código</span>
                     <div class="brun-code-row">
                         <code class="brun-code-value" id="brun-promo-code"><?= htmlspecialchars($brunCodigo) ?></code>
@@ -121,7 +122,7 @@ require_once "includes/head.php";
                     <div class="brun-product-pricing">
                         <span class="brun-price-sale"><?= brun_formatar_preco($d["preco"]) ?></span>
                         <span class="brun-price-regular"><?= brun_formatar_preco($d["preco_antigo"]) ?></span>
-                        <span class="brun-price-note" data-i18n="priceNote">Preços em b-run.es · código Rui10 no checkout</span>
+                        <span class="brun-price-note" data-i18n="priceNote">Preços em b-run.es · código LONEWOLF no checkout</span>
                     </div>
                     <a href="<?= htmlspecialchars($dUrl) ?>" class="ds-btn ds-btn-primary brun-buy-btn" target="_blank" rel="noopener noreferrer sponsored" data-i18n="buyCta">
                         Comprar em b-run.es
@@ -184,7 +185,7 @@ require_once "includes/head.php";
             <article class="brun-note-card">
                 <h2 class="ds-title brun-note-title" data-i18n="noteTitle">Compra oficial B-Run Iberia</h2>
                 <p class="ds-text" data-i18n="noteText">
-                    Lone Wolf é parceiro da B-Run Iberia (distribuidor oficial BMAI na Europa). As encomendas, pagamentos e envios são geridos exclusivamente em b-run.es. Usa sempre o código Rui10 para o desconto e para contabilizar o apoio ao atleta.
+                    Lone Wolf é parceiro da B-Run Iberia (distribuidor oficial BMAI na Europa). As encomendas, pagamentos e envios são geridos exclusivamente em b-run.es. Usa sempre o código LONEWOLF para o desconto e para contabilizar o apoio ao atleta.
                 </p>
                 <div class="brun-note-actions">
                     <a href="<?= htmlspecialchars($brunLojaUrl) ?>" class="ds-btn ds-btn-primary" target="_blank" rel="noopener noreferrer" data-i18n="visitStoreFull">Ir para a loja B-Run</a>
@@ -207,7 +208,7 @@ window.pageTranslations = {
         "promoText" => "A compra é feita diretamente no site oficial B-Run Iberia. No checkout, usa o promocode abaixo para obteres 10% de desconto e apoiares o projeto Lone Wolf.",
         "step1" => "Escolhe o modelo e carrega em Comprar",
         "step2" => "És redirecionado para b-run.es",
-        "step3" => "No checkout, introduz o código Rui10",
+        "step3" => "No checkout, introduz o código LONEWOLF",
         "codeLabel" => "O teu código",
         "codeCopy" => "Copiar",
         "codeCopyAria" => "Copiar código promocional",
@@ -221,14 +222,14 @@ window.pageTranslations = {
         "featH1" => "Placa de carbono integral · propulsão em ritmo de prova",
         "featH2" => "Ultraleve · pensado para maratona e meias maratonas",
         "featH3" => "Certificação World Athletics",
-        "priceNote" => "Preços em b-run.es · código Rui10 no checkout",
+        "priceNote" => "Preços em b-run.es · código LONEWOLF no checkout",
         "buyCta" => "Comprar em b-run.es",
         "catalogKicker" => "Catálogo",
         "catalogTitle" => "Mais modelos B-Run",
         "catalogText" => "Vários estilos para treino, estrada e competição. Cores e tamanhos disponíveis no site oficial.",
         "soonBadge" => "Em breve",
         "noteTitle" => "Compra oficial B-Run Iberia",
-        "noteText" => "Lone Wolf é parceiro da B-Run Iberia (distribuidor oficial BMAI na Europa). As encomendas, pagamentos e envios são geridos exclusivamente em b-run.es. Usa sempre o código Rui10 para o desconto e para contabilizar o apoio ao atleta.",
+        "noteText" => "Lone Wolf é parceiro da B-Run Iberia (distribuidor oficial BMAI na Europa). As encomendas, pagamentos e envios são geridos exclusivamente em b-run.es. Usa sempre o código LONEWOLF para o desconto e para contabilizar o apoio ao atleta.",
         "questionsCta" => "Dúvidas? Fala connosco",
     ], $brunI18nPt), JSON_UNESCAPED_UNICODE) ?>,
     en: <?= json_encode(array_merge([
@@ -241,7 +242,7 @@ window.pageTranslations = {
         "promoText" => "Purchase directly on the official B-Run Iberia website. At checkout, enter the promo code below for 10% off and to support the Lone Wolf project.",
         "step1" => "Pick a model and click Buy",
         "step2" => "You are redirected to b-run.es",
-        "step3" => "At checkout, enter code Rui10",
+        "step3" => "At checkout, enter code LONEWOLF",
         "codeLabel" => "Your code",
         "codeCopy" => "Copy",
         "codeCopyAria" => "Copy promo code",
@@ -255,14 +256,14 @@ window.pageTranslations = {
         "featH1" => "Full carbon plate · race-pace propulsion",
         "featH2" => "Ultra-light · built for marathon and half marathon",
         "featH3" => "World Athletics certified",
-        "priceNote" => "Prices on b-run.es · code Rui10 at checkout",
+        "priceNote" => "Prices on b-run.es · code LONEWOLF at checkout",
         "buyCta" => "Buy on b-run.es",
         "catalogKicker" => "Catalog",
         "catalogTitle" => "More B-Run models",
         "catalogText" => "Styles for training, road and racing. Colors and sizes on the official store.",
         "soonBadge" => "Coming soon",
         "noteTitle" => "Official B-Run Iberia purchase",
-        "noteText" => "Lone Wolf partners with B-Run Iberia (official BMAI distributor in Europe). Orders, payment and shipping are handled exclusively on b-run.es. Always use code Rui10 for the discount and to support the athlete.",
+        "noteText" => "Lone Wolf partners with B-Run Iberia (official BMAI distributor in Europe). Orders, payment and shipping are handled exclusively on b-run.es. Always use code LONEWOLF for the discount and to support the athlete.",
         "questionsCta" => "Questions? Contact us",
     ], $brunI18nEn), JSON_UNESCAPED_UNICODE) ?>
 };

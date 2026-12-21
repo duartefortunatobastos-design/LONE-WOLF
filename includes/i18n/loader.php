@@ -109,7 +109,7 @@ function lw_i18n_build_full_page_translations(string $pageId, array $local): arr
         if (!isset($out[$base])) {
             $out[$base] = $local[$base];
         } else {
-            $out[$base] = array_merge($local[$base], $out[$base]);
+            $out[$base] = array_merge($out[$base], $local[$base]);
         }
     }
 

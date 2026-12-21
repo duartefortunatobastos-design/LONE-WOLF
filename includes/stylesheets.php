@@ -3,7 +3,7 @@ if (defined("LW_STYLES_LOADED")) {
     return;
 }
 define("LW_STYLES_LOADED", true);
-$lwCssV = "20261214e";
+$lwCssV = "20261215c";
 $lwCss = [
     "variables.css",
     "design-system.css",
@@ -67,6 +67,11 @@ html.lw-js .reveal-page {
 html.lw-js .reveal-page:not(.reveal-visible) { opacity: 0; transform: translateY(18px); }
 html.lw-js-ready .reveal-page,
 .reveal-page.reveal-visible { opacity: 1; transform: none; }
+html.lw-js .hero-home > .hero-conteudo.reveal-page,
+html.lw-js .hero-page > .hero-conteudo.reveal-page {
+    opacity: 1;
+    transform: none;
+}
 .nota-legal,
 body.lw-enhanced .nota-legal {
     background: transparent !important;

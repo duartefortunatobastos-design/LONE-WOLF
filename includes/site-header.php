@@ -9,8 +9,10 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once __DIR__ . "/i18n-attr.php";
+require_once __DIR__ . "/lang-flag.php";
 $uiLabels = require __DIR__ . "/ui-labels.php";
 $siteLanguages = require __DIR__ . "/site-languages.php";
+$lwDefaultLang = $siteLanguages[0] ?? ["iso" => "pt", "code" => "pt"];
 
 $paginaAtual = basename($_SERVER['PHP_SELF']);
 $nomeUser = $_SESSION["nome"] ?? "";
@@ -142,7 +144,10 @@ foreach ($navMoreLinks as $moreLink) {
                     aria-expanded="false"
                     aria-controls="lw-lang-menu"
                 >
-                    <span class="lw-lang-flag" id="lw-lang-current-flag" aria-hidden="true">🇵🇹</span>
+                    <?= lw_lang_flag_img($lwDefaultLang, "lw-lang-flag lw-lang-flag-img", 20, [
+                        "id" => "lw-lang-current-flag",
+                        "aria-hidden" => "true",
+                    ]) ?>
                     <span class="lw-lang-code" id="lw-lang-current-code">PT</span>
                     <i class="fa-solid fa-chevron-down lw-lang-chevron" aria-hidden="true"></i>
                 </button>
@@ -159,10 +164,12 @@ foreach ($navMoreLinks as $moreLink) {
                                     role="option"
                                     data-lang="<?= htmlspecialchars($lang["code"]) ?>"
                                     data-html-lang="<?= htmlspecialchars($lang["html"]) ?>"
-                                    data-flag="<?= htmlspecialchars($lang["flag"]) ?>"
+                                    data-iso="<?= htmlspecialchars(lw_lang_flag_iso($lang)) ?>"
                                     data-code-label="<?= htmlspecialchars(strtoupper(str_replace("-", " ", $lang["code"]))) ?>"
                                 >
-                                    <span class="lw-lang-option-flag" aria-hidden="true"><?= $lang["flag"] ?></span>
+                                    <?= lw_lang_flag_img($lang, "lw-lang-option-flag lw-lang-flag-img", 24, [
+                                        "aria-hidden" => "true",
+                                    ]) ?>
                                     <span class="lw-lang-option-text">
                                         <span class="lw-lang-option-name"><?= htmlspecialchars($lang["label"]) ?></span>
                                         <span class="lw-lang-option-region"><?= htmlspecialchars($lang["region"]) ?></span>

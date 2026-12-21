@@ -87,7 +87,7 @@ lw_i18n_emit_merge_script($lwI18nFull);
 ?>
 
 <script src="assets/js/i18n-locales.js?v=20261214g"></script>
-<script src="assets/js/main.js?v=20261214g"></script>
+<script src="assets/js/main.js?v=20261215a"></script>
 <?php if (isset($_SESSION["user_id"]) && ($_SESSION["tipo"] ?? "") !== "admin"): ?>
 <script src="assets/js/chat.js"></script>
 <script>

@@ -319,9 +319,17 @@
     background: rgba(229, 127, 31, 0.1);
 }
 
-.lw-lang-flag {
-    font-size: 16px;
-    line-height: 1;
+.lw-lang-flag-img {
+    display: block;
+    object-fit: cover;
+    flex: 0 0 auto;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.lw-lang-flag.lw-lang-flag-img {
+    width: 20px;
+    height: 15px;
 }
 
 .lw-lang-chevron {
@@ -389,10 +397,9 @@
     border-color: rgba(229, 127, 31, 0.28);
 }
 
-.lw-lang-option-flag {
-    font-size: 20px;
-    line-height: 1;
-    flex: 0 0 auto;
+.lw-lang-option-flag.lw-lang-flag-img {
+    width: 24px;
+    height: 18px;
 }
 
 .lw-lang-option-text {
