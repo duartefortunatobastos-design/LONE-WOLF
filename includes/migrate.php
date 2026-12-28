@@ -2,6 +2,10 @@
 
 function coluna_existe(mysqli $conn, string $tabela, string $coluna): bool
 {
+    if (!tabela_existe($conn, $tabela)) {
+        return false;
+    }
+
     $tabela = $conn->real_escape_string($tabela);
     $coluna = $conn->real_escape_string($coluna);
     $resultado = $conn->query("SHOW COLUMNS FROM `{$tabela}` LIKE '{$coluna}'");
@@ -19,8 +23,70 @@ function tabela_existe(mysqli $conn, string $tabela): bool
 
 function executar_migracoes(mysqli $conn): void
 {
-    if (!coluna_existe($conn, "utilizadores", "bloqueado")) {
-        $conn->query("ALTER TABLE utilizadores ADD COLUMN bloqueado TINYINT(1) NOT NULL DEFAULT 0");
+    if (!tabela_existe($conn, "utilizadores")) {
+        $conn->query("
+            CREATE TABLE utilizadores (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                nome VARCHAR(255) NOT NULL,
+                email VARCHAR(255) NOT NULL,
+                password VARCHAR(255) NOT NULL,
+                tipo VARCHAR(20) NOT NULL DEFAULT 'user',
+                bloqueado TINYINT(1) NOT NULL DEFAULT 0,
+                email_verificado TINYINT(1) NOT NULL DEFAULT 0,
+                token_verificacao VARCHAR(64) NULL,
+                token_expira DATETIME NULL,
+                criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE KEY email_unico (email)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+        ");
+    } else {
+        if (!coluna_existe($conn, "utilizadores", "bloqueado")) {
+            $conn->query("ALTER TABLE utilizadores ADD COLUMN bloqueado TINYINT(1) NOT NULL DEFAULT 0");
+        }
+        if (!coluna_existe($conn, "utilizadores", "email_verificado")) {
+            $conn->query("ALTER TABLE utilizadores ADD COLUMN email_verificado TINYINT(1) NOT NULL DEFAULT 0");
+        }
+        if (!coluna_existe($conn, "utilizadores", "token_verificacao")) {
+            $conn->query("ALTER TABLE utilizadores ADD COLUMN token_verificacao VARCHAR(64) NULL");
+        }
+        if (!coluna_existe($conn, "utilizadores", "token_expira")) {
+            $conn->query("ALTER TABLE utilizadores ADD COLUMN token_expira DATETIME NULL");
+        }
+    }
+
+    if (!tabela_existe($conn, "admin")) {
+        $conn->query("
+            CREATE TABLE admin (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                username VARCHAR(100) NOT NULL UNIQUE,
+                password VARCHAR(255) NOT NULL
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+        ");
+    }
+
+    if (!tabela_existe($conn, "mensagens")) {
+        $conn->query("
+            CREATE TABLE mensagens (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                nome VARCHAR(255) NOT NULL,
+                email VARCHAR(255) NOT NULL,
+                mensagem TEXT NOT NULL,
+                resposta TEXT NULL,
+                respondida TINYINT(1) NOT NULL DEFAULT 0,
+                data_envio DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+        ");
+    }
+
+    if (!tabela_existe($conn, "favoritos")) {
+        $conn->query("
+            CREATE TABLE favoritos (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                user_id INT NOT NULL,
+                produto_id INT NOT NULL,
+                UNIQUE KEY favorito_unico (user_id, produto_id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+        ");
     }
 
     if (!tabela_existe($conn, "conversas")) {

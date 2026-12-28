@@ -20,36 +20,40 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $pass = $_POST["password"] ?? "";
 
     $stmt = $conn->prepare("SELECT * FROM utilizadores WHERE email = ?");
-    $stmt->bind_param("s", $email);
-    $stmt->execute();
-
-    $resultado = $stmt->get_result();
-    $user = $resultado->fetch_assoc();
-    $stmt->close();
-
-    if (!$user) {
-        $erro = "Conta não encontrada";
-    } elseif (!password_verify($pass, $user["password"])) {
-        $erro = "Password incorreta";
-    } elseif (!empty($user["bloqueado"])) {
-        $erro = "A tua conta foi bloqueada. Contacta o administrador.";
+    if (!$stmt) {
+        $erro = "Não foi possível validar o login. Tenta novamente.";
     } else {
-        $_SESSION["user_id"] = $user["id"];
-        $_SESSION["nome"] = $user["nome"];
-        $_SESSION["email"] = $user["email"];
-        $_SESSION["tipo"] = $user["tipo"];
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
 
-        obter_ou_criar_conversa($conn, intval($user["id"]), $user["nome"], $user["email"]);
+        $resultado = $stmt->get_result();
+        $user = $resultado->fetch_assoc();
+        $stmt->close();
 
-        if (!empty($_SESSION["redirect_after_login"])) {
-            $destino = $_SESSION["redirect_after_login"];
-            unset($_SESSION["redirect_after_login"]);
-            header("Location: " . $destino);
+        if (!$user) {
+            $erro = "Conta não encontrada";
+        } elseif (!password_verify($pass, $user["password"])) {
+            $erro = "Password incorreta";
+        } elseif (!empty($user["bloqueado"])) {
+            $erro = "A tua conta foi bloqueada. Contacta o administrador.";
+        } else {
+            $_SESSION["user_id"] = $user["id"];
+            $_SESSION["nome"] = $user["nome"];
+            $_SESSION["email"] = $user["email"];
+            $_SESSION["tipo"] = $user["tipo"];
+
+            obter_ou_criar_conversa($conn, intval($user["id"]), $user["nome"], $user["email"]);
+
+            if (!empty($_SESSION["redirect_after_login"])) {
+                $destino = $_SESSION["redirect_after_login"];
+                unset($_SESSION["redirect_after_login"]);
+                header("Location: " . $destino);
+                exit();
+            }
+
+            header("Location: index.php");
             exit();
         }
-
-        header("Location: index.php");
-        exit();
     }
 }
 
